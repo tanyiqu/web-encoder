@@ -13,8 +13,9 @@
         <textarea id="content" rows="8" placeholder="请输入要编码或解码的内容" autofocus></textarea>
 
         <div class="controls">
-            <label class="algorithm-label" for="algorithm">算法</label>
-            <select id="algorithm">
+            <label id="algorithm-label" class="algorithm-label" for="algorithm">算法</label>
+            <div class="algorithm-select">
+                <select id="algorithm" aria-hidden="true" tabindex="-1">
                 <option value="1">Base64</option>
                 <option value="7">Base32（RFC 4648）</option>
                 <option value="2">URL</option>
@@ -22,7 +23,21 @@
                 <option value="3">MD5 摘要</option>
                 <option value="4">Unicode</option>
                 <option value="5">HTML 实体</option>
-            </select>
+                </select>
+                <button id="algorithm-trigger" class="algorithm-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="algorithm-label algorithm-trigger">
+                    <span id="algorithm-selected">Base64</span>
+                    <span class="algorithm-arrow" aria-hidden="true"></span>
+                </button>
+                <div id="algorithm-options" class="algorithm-options" role="listbox" aria-label="算法" hidden>
+                    <button type="button" role="option" data-value="1" aria-selected="true">Base64</button>
+                    <button type="button" role="option" data-value="7" aria-selected="false">Base32（RFC 4648）</button>
+                    <button type="button" role="option" data-value="2" aria-selected="false">URL</button>
+                    <button type="button" role="option" data-value="6" aria-selected="false">URL（全部字符）</button>
+                    <button type="button" role="option" data-value="3" aria-selected="false">MD5 摘要</button>
+                    <button type="button" role="option" data-value="4" aria-selected="false">Unicode</button>
+                    <button type="button" role="option" data-value="5" aria-selected="false">HTML 实体</button>
+                </div>
+            </div>
             <div class="button-group">
                 <button id="encode" type="button">编码</button>
                 <button id="decode" type="button">解码</button>

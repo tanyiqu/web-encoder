@@ -10,6 +10,10 @@ const resultElement = document.getElementById('result');
 const algorithmElement = document.getElementById('algorithm');
 const decodeButton = document.getElementById('decode');
 const statusElement = document.getElementById('status');
+const algorithmTrigger = document.getElementById('algorithm-trigger');
+const algorithmSelected = document.getElementById('algorithm-selected');
+const algorithmOptions = document.getElementById('algorithm-options');
+const algorithmOptionButtons = Array.from(algorithmOptions.querySelectorAll('[role="option"]'));
 
 function showStatus(message, isError) {
     statusElement.textContent = message;
@@ -51,8 +55,74 @@ function updateAlgorithmState() {
     decodeButton.title = decodeButton.disabled ? 'MD5 为不可逆摘要，不能解码' : '';
 }
 
+/** Keeps the local dropdown presentation in sync with the existing select value. */
+function syncAlgorithmDropdown() {
+    const selectedOption = algorithmElement.options[algorithmElement.selectedIndex];
+    algorithmSelected.textContent = selectedOption.textContent;
+    algorithmOptionButtons.forEach((option) => {
+        option.setAttribute('aria-selected', String(option.dataset.value === algorithmElement.value));
+    });
+}
+
+function closeAlgorithmDropdown() {
+    algorithmOptions.hidden = true;
+    algorithmTrigger.setAttribute('aria-expanded', 'false');
+}
+
+function openAlgorithmDropdown() {
+    algorithmOptions.hidden = false;
+    algorithmTrigger.setAttribute('aria-expanded', 'true');
+}
+
+function selectAlgorithm(value) {
+    algorithmElement.value = value;
+    algorithmElement.dispatchEvent(new Event('change'));
+    closeAlgorithmDropdown();
+    algorithmTrigger.focus();
+}
+
+algorithmTrigger.addEventListener('click', () => {
+    if (algorithmOptions.hidden) openAlgorithmDropdown();
+    else closeAlgorithmDropdown();
+});
+
+algorithmOptionButtons.forEach((option) => {
+    option.addEventListener('click', () => selectAlgorithm(option.dataset.value));
+});
+
+algorithmTrigger.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') return closeAlgorithmDropdown();
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        openAlgorithmDropdown();
+        const selectedIndex = algorithmOptionButtons.findIndex((option) => option.dataset.value === algorithmElement.value);
+        const offset = event.key === 'ArrowDown' ? 1 : -1;
+        algorithmOptionButtons[(selectedIndex + offset + algorithmOptionButtons.length) % algorithmOptionButtons.length].focus();
+    }
+});
+
+algorithmOptions.addEventListener('keydown', (event) => {
+    const currentIndex = algorithmOptionButtons.indexOf(document.activeElement);
+    if (event.key === 'Escape') {
+        closeAlgorithmDropdown();
+        algorithmTrigger.focus();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const offset = event.key === 'ArrowDown' ? 1 : -1;
+        algorithmOptionButtons[(currentIndex + offset + algorithmOptionButtons.length) % algorithmOptionButtons.length].focus();
+    }
+});
+
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('.algorithm-select')) closeAlgorithmDropdown();
+});
+
 document.getElementById('encode').addEventListener('click', () => execute('encode'));
 decodeButton.addEventListener('click', () => execute('decode'));
 document.getElementById('copy').addEventListener('click', copyResult);
-algorithmElement.addEventListener('change', updateAlgorithmState);
+algorithmElement.addEventListener('change', () => {
+    updateAlgorithmState();
+    syncAlgorithmDropdown();
+});
 updateAlgorithmState();
+syncAlgorithmDropdown();
