@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Web Encoder",
+    "description": "扩展名称"
+  },
+  "extensionDescription": {
+    "message": "本地运行的 Web 编码、解码与摘要工具",
+    "description": "扩展简介"
+  }
+}

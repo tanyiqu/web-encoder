@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Encoder</title>
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Web Encoder</h1>
+        <label for="content">待转换内容</label>
+        <textarea id="content" rows="8" placeholder="请输入要编码或解码的内容" autofocus></textarea>
+
+        <div class="controls">
+            <label class="algorithm-label" for="algorithm">算法</label>
+            <select id="algorithm">
+                <option value="1">Base64</option>
+                <option value="7">Base32（RFC 4648）</option>
+                <option value="2">URL</option>
+                <option value="6">URL（全部字符）</option>
+                <option value="3">MD5 摘要</option>
+                <option value="4">Unicode</option>
+                <option value="5">HTML 实体</option>
+            </select>
+            <div class="button-group">
+                <button id="encode" type="button">编码</button>
+                <button id="decode" type="button">解码</button>
+            </div>
+        </div>
+
+        <label for="result">转换结果</label>
+        <textarea id="result" rows="8" placeholder="转换结果将显示在这里" readonly></textarea>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <footer>
+            <a href="https://github.com/tanyiqu/web-encoder" target="_blank" rel="noopener noreferrer">Web-Encoder v1.3.0</a>
+            <button id="copy" type="button">复制结果</button>
+        </footer>
+    </main>
+
+    <script src="../js/algorithms/AlgorithmInterface.js"></script>
+    <script src="../js/algorithms/Base64A.js"></script>
+    <script src="../js/algorithms/Base32A.js"></script>
+    <script src="../js/algorithms/MD5.js"></script>
+    <script src="../js/algorithms/URLA.js"></script>
+    <script src="../js/algorithms/Unicode.js"></script>
+    <script src="../js/algorithms/HTML.js"></script>
+    <script src="../js/function.js"></script>
+</body>
+</html>

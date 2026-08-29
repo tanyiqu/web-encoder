@@ -1,18 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Web-Encoder",
-  "version": "1.2.1",
+  "name": "__MSG_extensionName__",
+  "version": "1.3.0",
   "default_locale": "zh_CN",
 
-  "description": "Hello Web-Encoder",
+  "description": "__MSG_extensionDescription__",
   "icons": {
     "16": "extensions.png",
     "48": "extensions.png",
     "128": "extensions.png"
-  },
-
-  "background": {
-    "service_worker": "js/background.js"
   },
 
   "action": {
